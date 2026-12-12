@@ -1,0 +1,15 @@
+[Unit]
+Description=EasyEffects Audio Service
+Requires=pipewire.service
+After=graphical-session.target pipewire.service pipewire-pulse.service
+PartOf=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/easyeffects --gapplication-service
+Restart=always
+RestartSec=1
+TimeoutStopSec=5s
+Slice=app.slice
+
+[Install]
+WantedBy=default.target
